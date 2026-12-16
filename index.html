@@ -1,1 +1,87 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA AI</title>
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #080d1b;
+  color: white;
+  font-family: Arial;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.container {
+  width: 85%;
+  max-width: 400px;
+  padding: 25px;
+  text-align: center;
+  background: #121c30;
+  border-radius: 25px;
+}
+h1 { color: #54b9ff; font-size: 38px; }
+.circle {
+  font-size: 75px;
+  margin: 35px;
+}
+button {
+  background: #1685ff;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 16px 25px;
+  font-size: 17px;
+}
+#answer { margin-top: 25px; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>NOVA AI</h1>
+<p>Your Personal Voice Assistant</p>
+<div class="circle">🤖</div>
+<p id="status">Hello! I am NOVA AI.</p>
+<button onclick="listen()">🎙️ Talk to NOVA</button>
+<p id="answer">Tap the button and speak.</p>
+</div>
+<script>
+function listen() {
+  const Speech = window.SpeechRecognition ||
+                 window.webkitSpeechRecognition;
+  if (!Speech) {
+    document.getElementById("status").innerText =
+      "Please try Chrome browser.";
+    return;
+  }
+  const r = new Speech();
+  r.lang = "hi-IN";
+  document.getElementById("status").innerText =
+    "Listening...";
+  r.onresult = function(e) {
+    let msg = e.results[0][0].transcript;
+    let reply = "Maine suna: " + msg;
+    if (msg.toLowerCase().includes("hello") ||
+        msg.toLowerCase().includes("namaste")) {
+      reply = "Namaste! Main NOVA AI hoon.";
+    }
+    document.getElementById("answer").innerText = reply;
+    document.getElementById("status").innerText = "Ready!";
+    let speech = new SpeechSynthesisUtterance(reply);
+    speech.lang = "hi-IN";
+    speechSynthesis.speak(speech);
+  };
+  r.onerror = function() {
+    document.getElementById("status").innerText =
+      "Please try again.";
+  };
+  r.start();
+}
+</script>
+</body>
+</html>
+
