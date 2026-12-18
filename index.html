@@ -71,11 +71,29 @@ function listen() {
     }
     document.getElementById("answer").innerText = reply;
     document.getElementById("status").innerText = "Ready!";
-    let speech = new SpeechSynthesisUtterance(reply);
-    speech.lang = "hi-IN";
-    speechSynthesis.speak(speech);
-  };
-  r.onerror = function() {
+
+let speech = new SpeechSynthesisUtterance(reply);
+speech.lang = "hi-IN";
+speech.rate = 0.95;
+speech.pitch = 1.15;
+
+let voices = window.speechSynthesis.getVoices();
+let femaleVoice = voices.find(v =>
+  v.lang.startsWith("hi") &&
+  /female|woman|google हिन्दी/i.test(v.name)
+);
+
+if (femaleVoice) {
+  speech.voice = femaleVoice;
+}
+
+speechSynthesis.cancel();
+speechSynthesis.speak(speech);
+  
+  
+
+r.onerror = function() {
+  
     document.getElementById("status").innerText =
       "Please try again.";
   };
